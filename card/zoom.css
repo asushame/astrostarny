@@ -19,7 +19,7 @@ body{margin:0;display:grid;place-items:center;min-height:100dvh;background:radia
 .az h2 span{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:pre;width:calc(var(--day,1.6em) * (1 - var(--p)));opacity:calc(1 - var(--fade))}
 .az .chart{margin:4.1cqw 0; height:41.54cqw}
 .az time{display:block;font:400 3.077cqw/3.59cqw "Geist Mono",monospace;margin-bottom:1.54cqw}
-.az h3{font-size:calc(3.59cqw + .51cqw * var(--p));line-height:calc(4.6154cqw + .5128cqw * var(--p));font-weight:400;margin-bottom:1.5385cqw}
+.az h3{font-size:calc(3.589744cqw + .51282cqw * var(--p));line-height:calc(4.358974cqw + .769231cqw * var(--p));font-weight:400;margin-bottom:1.5385cqw}
 .az p{color:#b9b5c2;margin-bottom:4.1cqw}
 .az .white{color:white}
 .az .extra{height:calc(24.6154cqw * var(--p));overflow:hidden;opacity:var(--late)}
@@ -52,3 +52,5 @@ body{margin:0;display:grid;place-items:center;min-height:100dvh;background:radia
 .az .wide{opacity:var(--fade)}
 .az i{top:5.128cqw;width:17.69cqw;padding:0}
 .az .toggle svg{stroke:none;height:auto}
+
+.az .share svg{width:6.153846cqw;height:6.153846cqw;stroke:none}

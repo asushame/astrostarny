@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Гирлянда · Astrostar</title>
+<style>@font-face{font-family:O;src:url(../nav/oranienbaum.ttf)}@font-face{font-family:G;src:url(../nav/geist.ttf)}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#090214;color:white}
+main{width:min(778px,96vw);aspect-ratio:778/132;position:relative;container-type:inline-size}
+section{position:absolute;width:778px;height:132px;background:linear-gradient(#090214 4.78%,#32284a 44.14%,#b7a2fa);border-radius:20px;box-shadow:inset 0 0 0 1px #ffffff1a;transform-origin:top left}
+img,div{position:absolute;pointer-events:none}
+#fir{right:0;top:-20px;width:143px;height:153px}
+#fir img{height:auto}
+#snow{inset:0;overflow:hidden;border-radius:20px}
+.hills{bottom:-1px;left:-1px;width:780px}
+h1{font:24px/26px O;letter-spacing:-.03em;position:absolute;left:17px;top:21px;margin:0}
+button{position:absolute;top:63px;left:17px;border:none;border-radius:24px;width:127px;height:48px;font:16px/20px G;color:#090214;background:white}
+</style>
+<main><section><div id="fir"><img src="assets/fir.png" width="143" alt=""></div><img class="hills" src="assets/winter.png" alt=""><div id="snow"></div><h1>Открывайте все 6 сфер в приложении каждый день</h1><button type="button" aria-disabled="true">Установить</button></section></main>
+<script src="../snow/snow.js"></script><script>
+const main=document.querySelector('main'),scene=document.querySelector('section');
+new ResizeObserver(()=>scene.style.transform='scale('+main.clientWidth/778+')').observe(main);
+const sprites=[[62,76,16,'g5'],[72,55,14,'g2'],[44,83,19,'g3'],[76,67,19,'g1'],[49,62,16,'g4'],[50,56],[77,62],[62,70],[46,77],[71,87],[85,97],[83,81],[72,49],[61,93],[55,3,34,'star'],[49,59,11,'small'],[60,55,11,'small'],[79,52,11,'small']];
+sprites.forEach(([x,y,w=15,name='bulb'],i)=>{
+ const img=new Image();img.src='assets/'+name+'.png';img.alt='';img.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px';
+ document.querySelector('#fir').append(img);
+ if(i>=5&&!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:name==='star'?.8:1},{opacity:.32}],{duration:960+i*137%670,delay:-i*353,direction:'alternate',easing:'ease-in-out',iterations:Infinity})
+});
+fetch('../snow/source.json').then(r=>r.json()).then(data=>AstroSnow(document.querySelector('#snow'),data,'banner'))
+</script></html>

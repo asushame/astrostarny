@@ -29,3 +29,8 @@
  .astro-nav .areas button{padding-inline:9px}
 }
 @container(max-width:310px){.astro-nav .dates button{font-size:18px}.astro-nav .areas button{font-size:13px;padding-inline:6px}}
+.astro-nav .areas button{letter-spacing:0;padding:0 10px}
+@container(max-width:351px){.astro-nav .areas button{padding-inline:7px}}
+@container(max-width:310px){.astro-nav .areas button{padding-inline:4px}}
+.astro-nav .dates button{line-height:22px}
+.astro-nav .areas button{line-height:17px;height:32px}

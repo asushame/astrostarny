@@ -404,39 +404,27 @@
   const smooth = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 
   // Coordinates are data. Every sign uses the same reveal window.
-  function coordinates(sign) {
-    const isAquarius = sign.name === "aquarius";
-    const xs = sign.dots.map(([x]) => x);
-    const ys = sign.dots.map(([, y]) => y);
-    const left = Math.min(...xs),
-      right = Math.max(...xs);
-    const top = Math.min(...ys),
-      bottom = Math.max(...ys);
-    const scale = isAquarius
-      ? 1
-      : Math.min(330 / (right - left), 245 / (bottom - top));
-    const dx = isAquarius ? 0 : 195 - ((left + right) * scale) / 2;
-    const dy = isAquarius ? 0 : 259 - ((top + bottom) * scale) / 2;
-    const ordered = sign.lines
-      .slice()
-      .sort((a, b) => Math.max(b[0], b[2]) - Math.max(a[0], a[2]));
-    return ordered.map(([x, y, a, b], index) => {
-      if (a > x) [x, y, a, b] = [a, b, x, y];
-      const position = index / Math.max(1, ordered.length - 1);
-      return [
-        dx + x * scale,
-        dy + y * scale,
-        dx + a * scale,
-        dy + b * scale,
-        1.21 + 0.42 * position,
-        0.135,
-      ];
-    });
+  // Figma result positions in viewport pixels, interpolated between breakpoints.
+  function resultLayout(w){
+    const y=w<360?602*w/360:w<=390?602+(w-360)*50/30:w<=414?652+(w-390)*30/24:682+Math.min(26,w-414)*20/26;
+    return {y, shrink:Math.min(1,w/360),centerY:w<360?234*w/360:259+(y-652)/2};
   }
-  function createSky(sign) {
+  function coordinates(sign,w=390) {
+    const {shrink,centerY}=resultLayout(w);
+    const xs=sign.lines.flatMap(l=>[l[0],l[2]]),ys=sign.lines.flatMap(l=>[l[1],l[3]]);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+    const k=shrink*390/w*Math.min(329.46/(right-left),245/(bottom-top));
+    const dx=195-(left+right)*k/2,dy=centerY*390/w-(top+bottom)*k/2;
+    return sign.lines.map(([x,y,a,b])=>{
+      if(a<x)[x,y,a,b]=[a,b,x,y];
+      const position=(x-left)/(right-left);
+      return [dx+x*k,dy+y*k,dx+a*k,dy+b*k,1.21+.42*position,.135];
+    }).sort((a,b)=>a[0]-b[0]);
+  }
+  function createSky(sign,width) {
     let seed = 112;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const edges = coordinates(sign);
+    const edges = coordinates(sign,width);
     const points = [
       ...new Map(
         edges.flatMap(([x, y, a, b]) => [
@@ -486,7 +474,7 @@
         else hi = t;
       }
       const born = (lo + hi) / 2;
-      const bright = main && [75.65, 168.52, 212.14, 276.91].includes(x);
+      const bright = main && (sign.name==="aquarius" ? [2,3,6,9].some(i=>Math.abs(edges[i][0]-x)<.01) : index%4===1);
       const k = random() ** 4;
       return {
         color: skyColor(index * 113),
@@ -714,10 +702,18 @@
     const events = new AbortController();
     const listen = (el, event, handler) =>
       el.addEventListener(event, handler, { signal: events.signal });
-    let scale = 1;
+    let scale = 1, activeSign;
     const resize = new ResizeObserver(([e]) => {
       scale = e.contentRect.width / 390 || 1;
       get(".phone").style.setProperty("--s", e.contentRect.width / 390);
+      const {y,shrink}=resultLayout(scale*390);
+      get('.reading').style.top=y/scale+'px';
+      get('.reading').style.transform='scale('+shrink/scale+')';
+      if(sky && activeSign){
+        sky=createSky(activeSign,scale*390);
+        sky.setLight(wash.checked,tone.value);
+        sky.setDensity(+density.value);
+      }
       const pixels = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(e.contentRect.width * pixels);
       canvas.height = Math.round(((e.contentRect.width * 844) / 390) * pixels);
@@ -786,12 +782,13 @@
       forecast.style.opacity = reveal;
       forecast.inert = reveal < .99;
       const remaining = 1-flight;
-      const size = 48+(120*scale-48)*remaining;
-      const photoSize = 48+(112*scale-48)*remaining;
+      const {y,shrink}=resultLayout(scale*390);
+      const size = 48+(120*shrink-48)*remaining;
+      const photoSize = 48+(112*shrink-48)*remaining;
       avatar.style.width = avatar.style.height = size+"px";
       portrait.style.width = portrait.style.height = photoSize+"px";
       avatar.style.left = ((40+155*remaining)*scale-size/2)+"px";
-      avatar.style.top = ((86+486*remaining)*scale-size/2)+"px";
+      avatar.style.top = (86*scale*flight+(y-80*shrink)*remaining-size/2)+"px";
       avatar.style.opacity = clamp((time - 2.01) / 0.25);
       caption.style.opacity = clamp((time - 2.26) / 0.28)*(1-smooth((time-4.1)/.18));
     }
@@ -829,6 +826,7 @@
     }
     const picker=get(".picker select") || document.createElement("select");
     const dates=zodiac.map((z,i)=>'10.'+String((i+3)%12+1).padStart(2,'0')+'.2001');
+    dates[10]='20.01.2001';
     zodiac.forEach((z,i)=>picker.add(new Option(z.label,dates[i])));
     picker.selectedIndex=10;
     let preview=false;
@@ -878,21 +876,15 @@
           ? zodiac.find((item) => item.name === info.sign)
           : sign;
         if (!selected) throw Error("sign");
-        sky = createSky(selected);
+        activeSign=selected; sky = createSky(selected,scale*390);
         sky.setDensity(+density.value);
         get(".stamp").textContent =
           data.birth + (data.unknown ? "" : ", " + data.time);
-        get(".reading h2").textContent = "Ваш знак зодиака – " + selected.label;
+        get(".reading h2").textContent = "Ваш знак зодиака - " + selected.label;
         get(".forecast span").textContent = selected.label;
         get(".forecast small").textContent = "рождённый " + get(".stamp").textContent;
-        const example =
-          !getForecast &&
-          data.birth === "20.01.2001" &&
-          data.time === "13:31" &&
-          data.city === "Москва";
-        get(".reading p").textContent =
-          info.details ??
-          (example ? "Асцендент в Тельце\nЛуна в Водолее" : data.city);
+        get(".reading p").textContent = info.details ?? "";
+        if(!getForecast){const sub=get(".reading p");sub.textContent="Асцендент в Тельце";const moon=document.createElement("span");moon.textContent="Луна в Водолее";sub.append(moon)}
         let portraitUrl = getForecast
           ? info.portraitUrl
           : defaultPortrait;

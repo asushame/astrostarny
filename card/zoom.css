@@ -1,56 +1,73 @@
 @font-face{font-family:Geist;src:url(geist.ttf)}
 @font-face{font-family:Oranienbaum;src:url(oranienbaum.ttf)}
-body{margin:0;display:grid;place-items:center;min-height:100dvh;background:radial-gradient(ellipse at bottom,#433565,#161024)}
-.az{position:relative;container-type:inline-size;width:100%;height:100dvh;background:#090214;overflow:hidden;color:white;font-family:Geist,sans-serif;--p:0;--fade:0;--late:0}
-@media(min-width:601px){.az{width:min(390px,46.2dvh);height:min(844px,100dvh);border-radius:40px}}
+@font-face{font-family:"Geist Mono";src:url(mono.ttf);font-weight:100 900;font-style:normal}
+.preview{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at bottom,#433565,#161024);color:white;font:14px Geist}
+.preview .az{height:max(680px,100svh);width:100%;flex:none}
+@media(min-width:601px){.preview .az{width:390px;height:844px;border-radius:40px}}
+.preview .repeat,.preview select,.locked button{margin:12px;padding:12px 18px;font:14px Geist;border-radius:30px;color:white;background:#211631;border:1px solid #ffffff30;cursor:pointer}
+.navigation output{margin-top:14px}
+.locked{max-width:min(76vw,290px);border:1px solid #ffffff30;border-radius:20px;padding:24px;color:white;background:#211631;font:24px Oranienbaum}
+.locked::backdrop{background:#09021499}
+.az{position:relative;background:#090214;overflow:hidden;color:white;font:14px/17px Geist;--p:0;--fade:0;--late:0;--side:0;--gap:calc(24px - 8px * var(--p))}
 .az *{box-sizing:border-box;margin:0}
-.az img{display:block;width:100%}
-.az>*{position:absolute}
-.az .bar{z-index:5;pointer-events:none}
-.az .home{inset:13.846cqw 0 0;opacity:calc(1 - var(--fade))}
-.az .banner{position:absolute;bottom:0}
-.az .panel{--gap:calc(6.154cqw - 2.051cqw * var(--p));left:var(--gap);right:var(--gap);top:calc(72.051cqw - 41.795cqw * var(--p));bottom:calc(42.564cqw - 25.64cqw * var(--p));border-radius:6.154cqw;background:#090214;box-shadow:inset 0 0 0 1px #ffffff1a;overflow:hidden;cursor:pointer;scrollbar-width:none;overscroll-behavior:contain}
+.az img{display:block}
+.az>*,.az .promo,.az .promo>*{position:absolute}
+.az .bar{z-index:5;pointer-events:none;top:0;width:100%;height:54px}
+.az .home{inset:0;opacity:calc(1 - var(--fade))}
+.az .profile{height:64px;margin:54px 0 4px;display:flex;align-items:center;padding-left:76px}
+.az .profile img{position:absolute;left:16px;width:48px;height:48px;border-radius:50%}
+.az .profile span,.az h2,.az .pitch{font:20px/22px Oranienbaum;letter-spacing:-.03em}
+.az .profile small{display:block;font:14px/17px Geist;color:#ffffffb3;margin-top:2px}
+.az .promo{bottom:0;left:0;right:0;height:142px;border-radius:20px 20px 0 0;background:linear-gradient(#090214 4.78%,#32284a 44.14%,#b7a2fa);box-shadow:inset 0 0 0 1px #ffffff1a}
+.az [data-tree]{width:141px;bottom:0;right:0}
+.az [data-tree]>img:first-child{width:100%}
+.az .snowdrifts{bottom:0;width:100%;height:113px;pointer-events:none}
+.az .pitch{top:21px;left:17px}
+.az .promo button{top:73px;left:17px;background:white;color:#090214;font:16px/20px Geist;border:0;border-radius:24px;width:127px;height:48px}
+.az .panel{left:var(--gap);right:var(--gap);top:calc(281px - 163px * var(--p));bottom:calc(166px - 100px * var(--p));border-radius:calc(24px - 6px * var(--p) * (1 - var(--p)));background:#090214;box-shadow:inset 0 0 0 1px #ffffff1a;overflow:hidden;cursor:pointer;scrollbar-width:none;overscroll-behavior:contain}
 .az .panel::-webkit-scrollbar{display:none}
-.az .panel:after{content:"";position:absolute;inset:auto 0 0;height:12cqw;background:linear-gradient(transparent,#090214ed);opacity:calc(1 - var(--fade));pointer-events:none}
+.az .panel:after{content:"";position:absolute;inset:auto 0 0;height:28px;background:linear-gradient(transparent,#090214);opacity:calc(1 - var(--fade));pointer-events:none}
 .az.open .panel{overflow-y:auto;cursor:auto}
 .az.open .panel:after{display:none}
-.az .copy{padding:5.128cqw 5.128cqw 19cqw;position:relative;font-size:3.59cqw;line-height:4.36cqw}
-.az h2{font:5.128cqw/5.64cqw Oranienbaum;white-space:nowrap;margin-bottom:2.05cqw}
+.az .copy{padding:20px 20px 80px;position:relative;font-synthesis:none}
+.az h2{white-space:nowrap;margin-bottom:8px}
 .az h2 span{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:pre;width:calc(var(--day,1.6em) * (1 - var(--p)));opacity:calc(1 - var(--fade))}
-.az .chart{margin:4.1cqw 0; height:41.54cqw}
-.az time{display:block;font:400 3.077cqw/3.59cqw "Geist Mono",monospace;margin-bottom:1.54cqw}
-.az h3{font-size:calc(3.589744cqw + .51282cqw * var(--p));line-height:calc(4.358974cqw + .769231cqw * var(--p));font-weight:400;margin-bottom:1.5385cqw}
-.az p{color:#b9b5c2;margin-bottom:4.1cqw}
+.az h2 span em{font-style:normal}
+.az .chart{margin:16px 0;height:162px;position:relative}
+.az .legend{display:flex;align-items:center;gap:6px;color:#ffffffde;font:12px/14px Geist;margin-bottom:6px}
+.az .legend:before{content:"";width:16px;height:1.55px;background:#1f6c56}
+.az .low:before{background:repeating-linear-gradient(90deg,#9b4647 0 4px,transparent 4px 7.2px)}
+.az .axis,.az .hours{position:absolute;display:flex;justify-content:space-between;color:#ffffff8c;font:9.63px/12px "Geist Mono"}
+.az .axis{top:56px;height:76px;flex-direction:column}
+.az .hours{bottom:0;left:16px;right:0}
+.az .plot{position:absolute;inset:62px 6px auto 22px;height:64px}
+.az .plot svg{display:block;width:100%;height:64px;overflow:visible;fill:none}
+.az .peak,.az .dip{position:absolute;width:8px;height:8px;border-radius:50%;background:#090214;transform:translate(-50%,-50%);border:1.55px solid #1f6c56;top:5px;left:41.18%}
+.az .dip{border-color:#9b4647;left:8.82%;top:32px}
+.az time{display:block;font:400 12px/14px "Geist Mono";margin-bottom:6px}
+.az h3{font-size:calc(14px + 2px * var(--p));line-height:calc(17px + 3px * var(--p));font-weight:400;margin-bottom:6px}
+.az p{color:#ffffffb3;margin-bottom:16px}
 .az .white{color:white}
-.az .extra{height:calc(24.6154cqw * var(--p));overflow:hidden;opacity:var(--late)}
-.az .more,.az i,.az .toolbar,.az .bottom{opacity:var(--late)}
-.az i,.az b{border-radius:50px;background:linear-gradient(#9981ef,#6c44ea);display:grid;place-items:center;font:3.08cqw Geist}
-.az i{position:absolute;right:5.128cqw;top:5.128cqw;height:6.15cqw;padding:0 2.05cqw}
-.az .toolbar{top:13.846cqw;width:100%;font:6.15cqw/16.41cqw Oranienbaum;text-align:center;transform:translateY(calc(5cqw * (1 - var(--p))))}
-.az .bottom{bottom:0;left:0;right:0;height:26.92cqw;background:#090214;padding:2.05cqw 4.1cqw;pointer-events:none;transform:translateY(calc(15cqw * (1 - var(--p))))}
-.az b{height:14.36cqw;font:500 4.10256cqw/5.128cqw "Geist Mono"}
-.az .bottom:after{content:'';position:absolute;bottom:2.05cqw;left:33%;width:34%;height:1.28cqw;border-radius:20px;background:white}
-.az .toggle,.az .share{background:#241e2e;border:1px solid #ffffff1a;color:white;display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0}
-.az .share{width:10.256cqw;height:10.256cqw;left:calc(83.59% - 5.128% * var(--p));top:calc(82.31cqw - 60.26cqw * var(--p))}
-.az .toggle{cursor:pointer;left:calc(50% + 40.769% * var(--side));top:calc(100% - 51.795cqw - (100% - 73.846cqw) * var(--p));width:calc(8.205cqw + 2.051cqw * var(--p));aspect-ratio:1;touch-action:manipulation}
-.az svg{width:52%;stroke:white;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;fill:none;grid-area:1/1}
-.az .toggle:before{content:'';position:absolute;inset:-7px}
+.az .extra{max-height:calc(112px * var(--p));margin-bottom:calc(16px * var(--p));overflow:hidden;opacity:var(--late)}
+.az i,.az .toolbar,.az .bottom{opacity:var(--late)}
+.az i,.az b{border-radius:50px;background:linear-gradient(#9981ef,#6c44ea);display:grid;place-items:center;font:12px Geist}
+.az i{position:absolute;right:20px;top:20px;height:24px;width:69px}
+.az .sky{opacity:var(--late);pointer-events:none;width:100%;height:100%}
+.az .toolbar{top:54px;width:100%;font:24px/64px Oranienbaum;letter-spacing:-.03em;text-align:center;transform:translateY(calc(20px * (1 - var(--p))));pointer-events:none}
+.az .bottom{bottom:0;left:0;right:0;height:105px;background:#090214;padding:8px 16px;pointer-events:none;transform:translateY(calc(58px * (1 - var(--p))))}
+.az b{height:56px;font:500 16px/20px "Geist Mono"}
+.az .bottom:after{content:"";position:absolute;bottom:8px;left:calc(50% - 67px);width:134px;height:5px;border-radius:20px;background:white}
+.az .toggle,.az .share{background:#241e2e;border:1px solid #ffffff1a;color:white;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;padding:0;cursor:pointer}
+.az .share{width:40px;height:40px;left:calc(100% - 64px - 20px * var(--p));top:calc(321px - 235px * var(--p))}
+.az .toggle{left:calc(50% + (50% - 36px) * var(--side));top:calc(100% - 202px - (100% - 288px) * var(--p));width:calc(32px + 8px * var(--p));aspect-ratio:1;touch-action:manipulation}
+.az .toggle svg,.az .share svg{width:20px;height:20px;grid-area:1/1}
+.az .toggle svg{width:calc(16px + 4px * var(--p));height:auto}
+.az .toggle:before{content:"";position:absolute;inset:-7px}
 .az .toggle svg:first-child{opacity:calc(1 - var(--fade))}
 .az .toggle svg:last-child{opacity:var(--fade)}
-
-@font-face{font-family:"Geist Mono";src:url(mono.ttf);font-weight:100 900;font-style:normal}
-.az h2,.az .toolbar{letter-spacing:-.03em}
-.az .copy{font-synthesis:none}
-.az h2 span em{font-style:normal}
-.az .panel {border-radius:calc(6.154cqw - 6cqw * var(--p) * (1 - var(--p)))}
-.az .panel:after{border-radius:0 0 6.154cqw 6.154cqw}
-
-.az .sky{opacity:var(--late);pointer-events:none}
-.az .chart{position:relative}
-.az .chart img{position:absolute;height:100%}
-.az .mini{opacity:calc(1 - var(--fade))}
-.az .wide{opacity:var(--fade)}
-.az i{top:5.128cqw;width:17.69cqw;padding:0}
-.az .toggle svg{stroke:none;height:auto}
-
-.az .share svg{width:6.153846cqw;height:6.153846cqw;stroke:none}
+@media(max-width:350px){.az h2{font-size:17px}.az .pitch{font-size:17px}.az .toolbar{font-size:20px}}
+.az .profile span{display:block}
+.az .extra h3{font-size:16px;line-height:20px}
+.az .extra p{margin-bottom:0}
+.az .chart .peak,.az .chart .dip{border:0;box-shadow:inset 0 0 0 1.55px #1f6c56}
+.az .chart .dip{box-shadow:inset 0 0 0 1.55px #9b4647}

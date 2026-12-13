@@ -15,7 +15,7 @@
  background:radial-gradient(circle at var(--origin) top,transparent 15.5px,var(--line) 16px 16.5px,var(--base) 17px)}
 .astro-nav .dates button::before{right:100%;--origin:left}
 .astro-nav .dates button::after{left:100%;--origin:right}
-.astro-nav .areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:-1px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--base)}
+.astro-nav .areas{display:grid;gap:8px;margin-top:-1px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--base)}
 .astro-nav:has(.dates :first-child[aria-pressed=true]) .areas{border-top-left-radius:0}
 .astro-nav .areas button{font:14px/32px NavG,sans-serif;letter-spacing:-.02em;background:#241e2e;border-radius:24px;padding:0 12px}
 .astro-nav .areas [aria-pressed=true]{background:white;color:var(--base)}
@@ -29,8 +29,9 @@
  .astro-nav .areas button{padding-inline:9px}
 }
 @container(max-width:310px){.astro-nav .dates button{font-size:18px}.astro-nav .areas button{font-size:13px;padding-inline:6px}}
-.astro-nav .areas button{letter-spacing:0;padding:0 10px}
-@container(max-width:351px){.astro-nav .areas button{padding-inline:7px}}
-@container(max-width:310px){.astro-nav .areas button{padding-inline:4px}}
 .astro-nav .dates button{line-height:22px}
-.astro-nav .areas button{line-height:17px;height:32px}
+.astro-nav .areas button{letter-spacing:0;line-height:17px;height:32px;padding:0 12px}
+@container(max-width:351px){.astro-nav .areas{padding-inline:16px}}
+@container(max-width:323px){.astro-nav .areas{padding-inline:9px}.astro-nav .areas button{padding-inline:7px}}
+
+.astro-nav .areas>div{display:flex;gap:8px}

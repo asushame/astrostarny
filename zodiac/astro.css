@@ -89,12 +89,12 @@ body.demo {
   border: 1px solid #ffffff20;
   padding: 20px;
 }
-.astro button,
+.astro button:not(:where(.az *)),
 .astro input {
   font: inherit;
   color: inherit;
 }
-.astro button {
+.astro button:not(:where(.az *)) {
   background: none;
   border: 0;
   cursor: pointer;
@@ -115,7 +115,7 @@ body.demo {
   font: 16px/20px G;
 }
 .astro form label,
-.astro small {
+.astro form small {
   display: block;
   color: #b9b5c2;
   font: 12px/16px G;
@@ -166,7 +166,7 @@ body.demo {
   width: 314px;
   border-radius: 32px;
 }
-.astro small {
+.astro form small {
   position: absolute;
   top: 539px;
   left: 20px;
@@ -225,29 +225,12 @@ body.demo {
 .astro aside {
   margin-top: 14px;
 }
-.astro nav,
+
 .astro aside label {
   display: flex;
   gap: 10px;
   align-items: center;
   font-size: 14px;
-}
-.astro nav button {
-  padding: 9px 0;
-  flex: 1;
-  border: 1px solid #ffffff26;
-  border-radius: 32px;
-}
-.astro nav button[aria-pressed="true"] {
-  border-color: #d6c6ff;
-  background: #ffffff19;
-}
-.astro i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-right: 6px;
 }
 .astro aside label {
   margin: 12px 0;
@@ -349,15 +332,6 @@ body.demo {
   }
 }
 
-.astro .forecast {
-  position:absolute; inset:0; opacity:0;
-  background:#090214 url(demo-assets/content.png) center/100% 100% no-repeat;
-}
-.astro .forecast header {
-  position:absolute; inset:56px 10px auto 72px;
-  padding:7px 4px; background:#090214; font:20px/24px O;
-}
-.astro .forecast small {display:block; font:14px/20px G; color:#bbb5c3}
 .astro .avatar {border-radius:50%; background:#090214; transform-origin:center}
 .astro .avatar img {display:block; object-fit:cover; border-radius:50%}
 .astro .reset {position:relative; left:auto; bottom:auto; width:100%; margin-top:6px}
@@ -366,7 +340,7 @@ body.demo {
   body.demo .astro {width:min(390px, calc((100svh - 208px) * .46208))}
 }
 .astro .reset[hidden] {display:flex !important; visibility:hidden}
-.astro .forecast header small {position:static; margin:0; width:auto; text-align:left; opacity:1}
+
 
 .astro .tone input {height:28px; padding:0; border:none; background:none; cursor:pointer}
 .astro .renderer {font:12px G; text-align:center; color:#d4cce9; min-height:16px}
@@ -378,7 +352,7 @@ body.demo {
 .astro .picker .full{background:#e1d6ff;color:#120c22}
 .astro .picker select{width:53%}
 .astro .picker:has(button:disabled){opacity:.7}
-@media(min-width:850px){body.demo .astro{position:relative;width:min(390px,calc((100svh - 66px)*.46208));min-width:276px}
+@media(min-width:850px){body.demo .astro{position:relative;width:390px;min-width:390px}
 .astro .picker,.astro aside{position:absolute;left:calc(100% + 28px);width:300px;border-radius:18px;top:24px}
 .astro aside{top:155px}
 body.demo{padding-right:328px}}
@@ -408,3 +382,8 @@ body.demo{padding-right:328px}}
 .astro .picker{gap:6px}
 @media(min-width:850px){.astro aside{top:208px}}
 .astro .close{display:grid;place-items:center;padding:0}.astro .close svg{width:20px;height:20px}.astro .dates-trigger svg{width:24px;height:24px}
+
+.astro .forecast{position:absolute;inset:0;z-index:3;opacity:0}
+.astro .box .avatar img{opacity:calc(1 - var(--card-fade,0))}
+@media(max-width:600px){.astro .box{height:100svh;min-height:680px;aspect-ratio:auto;overflow:hidden}}
+@media(min-width:601px){body.demo .astro{width:390px}.astro .box{border-radius:40px;overflow:hidden}}

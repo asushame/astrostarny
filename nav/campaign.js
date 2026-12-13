@@ -2,7 +2,7 @@
 (()=>{
 const pairs=[['Отношения','Энергия'],['Мышление','Удача'],['Карьера','Действие']];
 const form=document.querySelector('.astro form');
-const nav=document.querySelector('astro-tabs')?.shadowRoot?.querySelector('nav')||document.querySelector('.astro-nav');
+const nav=document.querySelector('.astro-nav');
 const slot=document.querySelector('.picker')||document.querySelector('main>output');
 const mode=document.createElement('label');
 mode.className='campaign';
@@ -22,7 +22,7 @@ function renderNav(){
  if(!form&&slot)slot.value=date+' · '+area;
  const first=pairs[idx];
  const ordered=[...first,...pairs.flat().filter(x=>!first.includes(x))];
- Array.from(row.children).forEach((el,i)=>{
+ Array.from(row.querySelectorAll("button")).forEach((el,i)=>{
   el.textContent=ordered[i];
   if(i<2){el.removeAttribute('aria-haspopup');el.setAttribute('aria-pressed',ordered[i]===area)}
   else{el.removeAttribute('aria-pressed');el.setAttribute('aria-haspopup','dialog')}

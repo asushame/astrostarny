@@ -787,8 +787,8 @@
       const photoSize = 48+(112*shrink-48)*remaining;
       avatar.style.width = avatar.style.height = size+"px";
       portrait.style.width = portrait.style.height = photoSize+"px";
-      avatar.style.left = ((40+155*remaining)*scale-size/2)+"px";
-      avatar.style.top = (86*scale*flight+(y-80*shrink)*remaining-size/2)+"px";
+      avatar.style.left = (40*flight+195*scale*remaining-size/2)+"px";
+      avatar.style.top = (86*flight+(y-80*shrink)*remaining-size/2)+"px";
       avatar.style.opacity = clamp((time - 2.01) / 0.25);
       caption.style.opacity = clamp((time - 2.26) / 0.28)*(1-smooth((time-4.1)/.18));
     }
@@ -809,6 +809,7 @@
       raf = requestAnimationFrame(tick);
     }
     function reset() {
+      zoom.close(); toys.reset();
       pause();
       release();
       renderer.textContent = "";
@@ -881,8 +882,8 @@
         get(".stamp").textContent =
           data.birth + (data.unknown ? "" : ", " + data.time);
         get(".reading h2").textContent = "Ваш знак зодиака - " + selected.label;
-        get(".forecast span").textContent = selected.label;
-        get(".forecast small").textContent = "рождённый " + get(".stamp").textContent;
+        get(".profile span").textContent = selected.label;
+        get(".profile small").textContent = "рождённый " + get(".stamp").textContent.replace(/(\d{2}\.\d{2}\.)\d{2}(\d{2})/, "$1$2");
         get(".reading p").textContent = info.details ?? "";
         if(!getForecast){const sub=get(".reading p");sub.textContent="Асцендент в Тельце";const moon=document.createElement("span");moon.textContent="Луна в Водолее";sub.append(moon)}
         let portraitUrl = getForecast
@@ -923,6 +924,7 @@
           }
         }
         start.inert = true;
+        if(matchMedia('(max-width:600px)').matches) get('.box').scrollIntoView({block:'start',behavior:'instant'});
         get(".reset").hidden = false;
         if(quick){
           draw(3);pause(); get(".pause").textContent="К хедеру";

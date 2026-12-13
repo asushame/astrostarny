@@ -9,6 +9,7 @@ function AstroCard(root) {
   }
   function paint() {
     const s=root.style;
+    if(root.classList.contains("forecast"))root.parentElement.style.setProperty("--card-fade",smooth((pos-.08)/.65));
     s.setProperty('--p',pos);
     s.setProperty('--fade',smooth((pos-.08)/.65));
     s.setProperty('--late',smooth((pos-.52)/.48));
@@ -36,6 +37,7 @@ function AstroCard(root) {
     if(!open){scrollStart=panel.scrollTop;progressStart=pos||1}
     target=Number(open);
     root.classList.remove('open');
+    root.querySelector('.home').inert=open;
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'Свернуть карточку':'Раскрыть карточку');
     cancelAnimationFrame(frame);last=performance.now();step(last);

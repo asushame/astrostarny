@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astrostar · Прогноз</title><link rel="stylesheet" href="../nav/nav.css"><script defer src="../nav/embed.js"></script>
+    <link rel="stylesheet" href="astro.css" />
+  </head>
+  <body class="demo">
+    <main class="astro">
+      <div class="picker">
+<label>Созвездие<select aria-label="Созвездие"></select></label>
+<button class="quick">Показать знак</button><button class="full">Весь переход</button>
+<small>Один тестовый портрет для всех 12 знаков</small></div>
+<div class="box">
+        <span class="avatar"><img src="demo-assets/portrait.svg" alt="" width="48" height="48" /></span>
+        <div class="phone">
+          <div class="stage">
+            <div class="night"></div>
+            <div class="start">
+              <div class="intro">
+                AstroStar &amp; Mamba
+                <h1>Как начнётся<br />ваш 2027?</h1>
+                <p>Узнайте, что вас ждёт в новом году</p>
+              </div>
+              <button class="primary reopen" hidden>Получить прогноз</button>
+              <form autocomplete="off">
+                <button class="close" type="button" aria-label="Закрыть">
+                  ×
+                </button>
+                <h2>Введите данные,<br />чтобы продолжить</h2>
+                <p>
+                  Данные нужны только для расчёта прогноза. Мы не публикуем<br />и
+                  не передаём их третьим лицам
+                </p>
+                <label
+                  >Дата рождения<input
+                    name="birth"
+                    value="20.01.2001"
+                    placeholder="ДД.ММ.ГГГГ"
+                    maxlength="10"
+                    required
+                /></label>
+                <input
+                  name="city"
+                  value="Москва"
+                  placeholder="Место рождения"
+                  aria-label="Место рождения"
+                  required
+                />
+                <label
+                  >Время рождения<input
+                    name="time"
+                    value="13:31"
+                    placeholder="ЧЧ:ММ"
+                    maxlength="5"
+                    required
+                /></label>
+                <label class="check"
+                  ><input name="unknown" type="checkbox" />Я не знаю точное
+                  время рождения</label
+                >
+                <div role="alert" class="error"></div>
+                <button class="primary" type="submit">Получить прогноз</button>
+                <small
+                  >Нажимая на кнопку подтверждения формы вы подтверждаете своё
+                  согласие с условиями Пользовательского Соглашения и Согласия
+                  на обработку персональных данных</small
+                >
+              </form>
+            </div>
+            <div class="live" data-dw-skip>
+              <canvas width="780" height="1688"></canvas>
+              <section class="forecast" inert><astro-tabs style="top:122px;z-index:2"></astro-tabs><header><span></span><small></small></header></section>
+              <div class="reading" aria-live="polite">
+                <div>
+                  <div class="stamp"></div>
+                  <h2></h2>
+                  <p></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+          <div class="reset" hidden>
+            <button class="back">К форме</button
+            ><input
+              aria-label="Время"
+              type="range"
+              min="0"
+              max="5.12"
+              step=".001"
+              value="0"
+            /><button class="pause">Пауза</button>
+          </div>
+      <aside>
+        <label
+          >Плотность волны<input
+            type="range"
+            min="1"
+            max="6"
+            step=".5"
+            value="1"
+          /><output>1×</output></label
+        >
+        <label class="tone">Цвет волны <input type="color" value="#ebe5ff" /><output>#EBE5FF</output></label>
+        <label class="wash"
+          ><input type="checkbox" checked />Световая волна</label
+        >
+        <label class="mode"
+          ><input type="checkbox" checked />Изгиб формы · WebGL</label
+        >
+        <div class="renderer" role="status"></div>
+      </aside>
+    </main>
+    <script src="waves.js"></script>
+    <script src="astro.js"></script>
+    <script>
+      window.demo = Astrostar.mount(document.querySelector(".astro"));
+    </script>
+  </body>
+</html>

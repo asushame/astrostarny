@@ -1,0 +1,53 @@
+@font-face{font-family:Geist;src:url(geist.ttf)}
+@font-face{font-family:Oranienbaum;src:url(oranienbaum.ttf)}
+body{margin:0;display:grid;place-items:center;min-height:100dvh;background:radial-gradient(ellipse at bottom,#433565,#161024)}
+.az{position:relative;container-type:inline-size;width:100%;height:100dvh;background:#090214;overflow:hidden;color:white;font-family:Geist,sans-serif;--p:0;--fade:0;--late:0}
+@media(min-width:601px){.az{width:min(390px,46.2dvh);height:min(844px,100dvh);border-radius:40px}}
+.az *{box-sizing:border-box;margin:0}
+.az img{display:block;width:100%}
+.az>*{position:absolute}
+.az .bar{z-index:5;pointer-events:none}
+.az .home{inset:13.846cqw 0 0;opacity:calc(1 - var(--fade))}
+.az .banner{position:absolute;bottom:0}
+.az .panel{--gap:calc(6.154cqw - 2.051cqw * var(--p));left:var(--gap);right:var(--gap);top:calc(72.051cqw - 41.795cqw * var(--p));bottom:calc(42.564cqw - 25.64cqw * var(--p));border-radius:6.154cqw;background:#090214;box-shadow:inset 0 0 0 1px #ffffff1a;overflow:hidden;cursor:pointer;scrollbar-width:none;overscroll-behavior:contain}
+.az .panel::-webkit-scrollbar{display:none}
+.az .panel:after{content:"";position:absolute;inset:auto 0 0;height:12cqw;background:linear-gradient(transparent,#090214ed);opacity:calc(1 - var(--fade));pointer-events:none}
+.az.open .panel{overflow-y:auto;cursor:auto}
+.az.open .panel:after{display:none}
+.az .copy{padding:5.128cqw 5.128cqw 19cqw;position:relative;font-size:3.59cqw;line-height:4.36cqw}
+.az h2{font:5.128cqw/5.64cqw Oranienbaum;white-space:nowrap;margin-bottom:2.05cqw}
+.az h2 span{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:pre;width:calc(var(--day,1.6em) * (1 - var(--p)));opacity:calc(1 - var(--fade))}
+.az .chart{margin:4.1cqw 0; height:41.54cqw}
+.az time{display:block;font:400 3.077cqw/3.59cqw "Geist Mono",monospace;margin-bottom:1.54cqw}
+.az h3{font-size:calc(3.59cqw + .51cqw * var(--p));line-height:calc(4.6154cqw + .5128cqw * var(--p));font-weight:400;margin-bottom:1.5385cqw}
+.az p{color:#b9b5c2;margin-bottom:4.1cqw}
+.az .white{color:white}
+.az .extra{height:calc(24.6154cqw * var(--p));overflow:hidden;opacity:var(--late)}
+.az .more,.az i,.az .toolbar,.az .bottom{opacity:var(--late)}
+.az i,.az b{border-radius:50px;background:linear-gradient(#9981ef,#6c44ea);display:grid;place-items:center;font:3.08cqw Geist}
+.az i{position:absolute;right:5.128cqw;top:5.128cqw;height:6.15cqw;padding:0 2.05cqw}
+.az .toolbar{top:13.846cqw;width:100%;font:6.15cqw/16.41cqw Oranienbaum;text-align:center;transform:translateY(calc(5cqw * (1 - var(--p))))}
+.az .bottom{bottom:0;left:0;right:0;height:26.92cqw;background:#090214;padding:2.05cqw 4.1cqw;pointer-events:none;transform:translateY(calc(15cqw * (1 - var(--p))))}
+.az b{height:14.36cqw;font:500 4.10256cqw/5.128cqw "Geist Mono"}
+.az .bottom:after{content:'';position:absolute;bottom:2.05cqw;left:33%;width:34%;height:1.28cqw;border-radius:20px;background:white}
+.az .toggle,.az .share{background:#241e2e;border:1px solid #ffffff1a;color:white;display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0}
+.az .share{width:10.256cqw;height:10.256cqw;left:calc(83.59% - 5.128% * var(--p));top:calc(82.31cqw - 60.26cqw * var(--p))}
+.az .toggle{cursor:pointer;left:calc(50% + 40.769% * var(--side));top:calc(100% - 51.795cqw - (100% - 73.846cqw) * var(--p));width:calc(8.205cqw + 2.051cqw * var(--p));aspect-ratio:1;touch-action:manipulation}
+.az svg{width:52%;stroke:white;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;fill:none;grid-area:1/1}
+.az .toggle:before{content:'';position:absolute;inset:-7px}
+.az .toggle svg:first-child{opacity:calc(1 - var(--fade))}
+.az .toggle svg:last-child{opacity:var(--fade)}
+
+@font-face{font-family:"Geist Mono";src:url(mono.ttf);font-weight:100 900;font-style:normal}
+.az h2,.az .toolbar{letter-spacing:-.03em}
+.az .copy{font-synthesis:none}
+.az h2 span em{font-style:normal}
+.az .panel {border-radius:calc(6.154cqw - 6cqw * var(--p) * (1 - var(--p)))}
+.az .panel:after{border-radius:0 0 6.154cqw 6.154cqw}
+
+.az .sky{opacity:var(--late);pointer-events:none}
+.az .chart{position:relative}
+.az .chart img{position:absolute;height:100%}
+.az .mini{opacity:calc(1 - var(--fade))}
+.az .wide{opacity:var(--fade)}
+.az i{top:5.128cqw;width:17.69cqw;padding:0}

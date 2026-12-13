@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrostar · Ёлочные игрушки</title><link rel="stylesheet" href="../nav/nav.css"><script defer src="../nav/embed.js"></script>
+<link rel="stylesheet" href="tree.css">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 80%,#45386b,#100b1b 80%);color:white;font:14px Arial,sans-serif}
+main{width:min(390px,100vw,calc((100svh - 68px)*390/844))}
+section{position:relative;aspect-ratio:390/844;background:#090214;overflow:hidden;border-radius:10%/4.7%}
+img{display:block;width:100%}footer{position:absolute;inset:auto 0 0;height:16.824645%;border-radius:5% 5% 0 0/14% 14% 0 0;background:linear-gradient(#090214 4.78%,#32284a 44.14%,#b7a2fa);box-shadow:inset 0 0 0 1px #ffffff1a}
+[data-tree]{width:36.153846%;right:0;bottom:0}
+.snow{position:absolute;bottom:0}.cta{width:57.4359%;position:absolute;top:14.7887%;left:4.359%}
+button:not([hidden]){display:block;margin:10px auto;background:#ffffff12;border:1px solid #ffffff30;color:white;padding:11px 22px;border-radius:28px;cursor:pointer;font:inherit}
+@media(max-width:600px){main{width:100%}section{border-radius:0}}
+</style>
+<main><section aria-label="Пример экрана прогноза">
+<img src="assets/bar.png" alt=""><img src="assets/nav.png" alt="Водолей. Прогноз на 31 декабря"><img src="assets/card.png" alt="График дня">
+<astro-tabs style="top:14.454976%;z-index:2"></astro-tabs><footer><div data-tree><img src="assets/tree.png" alt=""></div><img class="snow" src="assets/snow.png" alt=""><img class="cta" src="assets/cta.png" alt="Открывайте все 6 сфер в приложении каждый день"></footer>
+</section><button>Повторить анимацию</button></main>
+<script src="tree.js"></script>
+<script>
+const motion=AstroTree.mount(document.querySelector('section'),{desktop:location.search==='?desktop'});
+if(location.search==='?desktop')document.querySelector('button').hidden=true;window.addEventListener('load',()=>motion.play());
+document.querySelector('button').onclick=()=>motion.play();
+</script></html>

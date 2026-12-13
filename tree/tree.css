@@ -1,0 +1,4 @@
+.as-flight {position:absolute;inset:0;pointer-events:none;z-index:10;overflow:visible}
+.as-flight img,[data-tree] .as-bulb {position:absolute;display:block;left:0;top:0;height:auto;max-width:none;pointer-events:none}
+[data-tree] .as-bulb {opacity:0;mix-blend-mode:screen}
+[data-tree] {position:absolute;aspect-ratio:141/162;pointer-events:none}

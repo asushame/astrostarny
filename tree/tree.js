@@ -29,7 +29,8 @@
     function layout() {
       const a=layer.getBoundingClientRect(), b=tree.getBoundingClientRect();
       if(!a.width || !b.width) return;
-      const k=b.width/141;
+      const scale=a.width/layer.clientWidth;
+      const k=b.width/scale/141;
       const starts=balls.map(o=>o.anchor?.getBoundingClientRect());
       balls.forEach(({img,x,y,w,keys},i)=>{
         const from=starts[i], end=keys[keys.length-1];
@@ -39,10 +40,10 @@
           const v=keys[j][axis], next=keys[j+1][axis];
           return (v+(next-v)*(u-j))/end[axis];
         }
-        const size=from?.width||w;
-        const left=from?from.left-a.left:x, top=from?from.top-a.top:y;
-        const destX=b.left-a.left+(x+end[1]-249)*k;
-        const destY=b.top-a.top+(y+end[2]-682)*k;
+        const size=from?from.width/scale:w;
+        const left=from?(from.left-a.left)/scale:x, top=from?(from.top-a.top)/scale:y;
+        const destX=(b.left-a.left)/scale+(x+end[1]-249)*k;
+        const destY=(b.top-a.top)/scale+(y+end[2]-682)*k;
         img.style.width=size+(w*k-size)*u/32+'px';
         img.style.transform='translate3d('+(left+(destX-left)*progress(1))+'px,'+(top+(destY-top)*progress(2))+'px,0)';
       });

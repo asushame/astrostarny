@@ -46,7 +46,7 @@ function AstroCard(root) {
   panel.addEventListener('click',e=>{if(!target&&!e.target.closest('button,a,input'))set(true)},options);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&target){set(false);toggle.focus({preventScroll:true})}},options);
   const day=root.querySelector('h2 span em');
-  const fit=()=>root.style.setProperty('--day',day.getBoundingClientRect().width+'px');
+  const fit=()=>root.style.setProperty('--day',day.getBoundingClientRect().width*root.clientWidth/root.getBoundingClientRect().width+'px');
   const resize=new ResizeObserver(fit);
   resize.observe(root);
   document.fonts.ready.then(fit);

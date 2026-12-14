@@ -142,12 +142,13 @@ body.demo {
   display: flex;
   align-items: center;
   color: white;
-  gap: 14px;
+  gap: 12px;
+  min-height: 44px; margin-top:-10px; cursor:pointer;
 }
 .astro .check input {
   width: 24px;
   height: 24px;
-  margin: 0 0 0 8px;
+  margin: 0;
   accent-color: #b7a2fa;
 }
 .astro .error {
@@ -352,10 +353,6 @@ body.demo {
 .astro .picker .full{background:#e1d6ff;color:#120c22}
 .astro .picker select{width:53%}
 .astro .picker:has(button:disabled){opacity:.7}
-@media(min-width:850px){body.demo .astro{position:relative;width:390px;min-width:390px}
-.astro .picker,.astro aside{position:absolute;left:calc(100% + 28px);width:300px;border-radius:18px;top:24px}
-.astro aside{top:155px}
-body.demo{padding-right:328px}}
 @font-face{font-family:Mono;src:url(../card/mono.ttf)}
 .astro h2,.astro .stamp{letter-spacing:-.03em}
 .astro .stamp{line-height:22px}
@@ -371,19 +368,42 @@ body.demo{padding-right:328px}}
 .astro form .choose{position:absolute;top:456px;left:20px;right:20px}
 .astro .dates-trigger{display:flex;align-items:center;justify-content:space-between;margin-top:8px;width:100%;height:52px;padding:0 16px;border:1px solid #ffffff20;border-radius:26px}
 .astro .calendar{margin-top:8px;border:1px solid #ffffff20;border-radius:16px;padding:9px 5px 5px;font:12px/14px G;color:#bbb5c3}
-.astro .calendar div{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;margin-top:5px}
-.astro .calendar button{width:40px;height:40px;border-radius:12px;color:white;font:500 14px/17px G}
-.astro .calendar button[aria-pressed=true]{background:#ffffff1a}
+.astro .calendar div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;margin-top:5px}
+.astro .calendar button{isolation:isolate;position:relative;min-width:0;width:100%;height:40px;padding:0;border-radius:12px;color:white;font:500 14px/17px G}
+.astro .calendar button[aria-pressed=true]::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%);width:min(36px,calc(100% - 4px));aspect-ratio:1;border-radius:11px;background:#ffffff1a}
 .astro .calendar button:disabled{opacity:.42}
 .astro form small{top:auto;bottom:21px;height:70px}
 .astro .expanded .primary{bottom:103px}
 .astro .with-days .error{position:absolute;top:530px;font-size:12px;margin:0}
 .astro .expanded .error{top:661px}
 .astro .picker{gap:6px}
-@media(min-width:850px){.astro aside{top:208px}}
+
 .astro .close{display:grid;place-items:center;padding:0}.astro .close svg{width:20px;height:20px}.astro .dates-trigger svg{width:24px;height:24px}
 
 .astro .forecast{position:absolute;inset:0;z-index:3;opacity:0}
 .astro .box .avatar img{opacity:calc(1 - var(--card-fade,0))}
-@media(max-width:600px){.astro .box{height:100svh;min-height:680px;aspect-ratio:auto;overflow:hidden}}
-@media(min-width:601px){body.demo .astro{width:390px}.astro .box{border-radius:40px;overflow:hidden}}
+
+/* Keep the phone's 390 × 844 coordinate system separate from the demo controls. */
+.astro .viewport{width:100%;position:relative;overflow:hidden}
+.astro .box{overflow:hidden}
+.astro .forecast{width:100%;height:100%;isolation:isolate}
+.astro .box .phone{z-index:0}
+.astro .box:has(.forecast:not([inert])) .phone{visibility:hidden}
+.astro .box:has(.forecast:not([inert])) .phone .start{visibility:hidden!important}
+@media(max-width:600px){
+ body.demo{display:block}
+ body.demo .astro{width:100%;margin:0}
+ .astro .box{height:max(100svh,216.411vw);min-height:780px;aspect-ratio:auto;background:#090214}
+ .astro .box:has(.forecast:not([inert])){height:max(780px,100svh)}
+}
+@media(min-width:601px){
+ body.demo .astro{width:var(--preview-width);margin:0}
+ .astro .viewport{height:var(--preview-height);border-radius:calc(40px * var(--preview-scale))}
+ .astro .box{position:absolute;inset:0 auto auto 0;width:390px;height:844px;transform-origin:top left;transform:scale(var(--preview-scale));border-radius:40px}
+}
+@media(min-width:740px){
+ body.demo{padding-right:324px}
+ body.demo .astro{position:relative}
+ .astro .picker,.astro aside{position:absolute;left:calc(100% + 24px);width:300px;border-radius:18px;top:0}
+ .astro aside{top:184px}
+}

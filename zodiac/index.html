@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Astrostar · Прогноз</title>
-    <link rel="stylesheet" href="astro.css" />
-  <link rel="stylesheet" href="../card/zoom.css"><link rel="stylesheet" href="../nav/nav.css"><link rel="stylesheet" href="../tree/tree.css"></head>
+    <link rel="stylesheet" href="astro.css?v=promo14" />
+  <link rel="stylesheet" href="../card/zoom.css?v=promo14"><link rel="stylesheet" href="../nav/nav.css?v=promo14"><link rel="stylesheet" href="../tree/tree.css?v=promo14"></head>
   <body class="demo">
     <main class="astro">
       <div class="picker">
 <label>Созвездие<select aria-label="Созвездие"></select></label>
 <button class="quick">Показать знак</button><button class="full">Весь переход</button>
 <small>Портрет, асцендент и Луна — примеры</small></div>
-<div class="box"><section class="az forecast" inert></section>
+<div class="viewport"><div class="box"><section class="az forecast" inert></section>
         <span class="avatar"><img src="demo-assets/portrait.svg" alt="" width="48" height="48" /></span>
         <div class="phone">
           <div class="stage">
@@ -85,7 +85,7 @@
           </div>
         </div>
       </div>
-          <div class="reset" hidden>
+          </div><div class="reset" hidden>
             <button class="back">К форме</button
             ><input
               aria-label="Время"
@@ -116,10 +116,21 @@
         <div class="renderer" role="status"></div>
       </aside>
     </main>
-    <script src="../tree/tree.js"></script><script src="../card/zoom.js"></script><script src="../card/content.js"></script><script src="waves.js"></script>
-    <script src="astro.js"></script>
+    <script>
+function sizeDemo(){
+  const style=document.querySelector('.astro').style;
+  const scale=Math.min(1,Math.max(.5,(window.innerHeight-64)/844));
+  style.setProperty('--preview-scale',scale);
+  style.setProperty('--preview-width',390*scale+'px');
+  style.setProperty('--preview-height',844*scale+'px');
+}
+sizeDemo();
+window.addEventListener('resize',sizeDemo);
+</script>
+<script src="../tree/tree.js?v=promo14"></script><script src="../card/zoom.js?v=promo14"></script><script src="../card/content.js?v=promo14"></script><script src="waves.js?v=promo14"></script>
+    <script src="astro.js?v=promo14"></script>
     <script>
       window.demo = Astrostar.mount(document.querySelector(".astro"),{onContent:()=>toys.play()});
     </script>
   </body>
-<script defer src="../nav/campaign.js"></script></html>
+<script defer src="../nav/campaign.js?v=promo14"></script></html>

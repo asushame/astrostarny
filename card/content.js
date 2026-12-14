@@ -14,7 +14,7 @@ ${transition ? '' : '<img src="../zodiac/demo-assets/portrait.svg" width="48" he
 <div class="areas" role="group" aria-label="Сфера"><div><button aria-pressed="true">Отношения</button><button aria-pressed="false">Энергия</button><button aria-haspopup="dialog">Мышление</button></div>
 <div><button aria-haspopup="dialog">Удача</button><button aria-haspopup="dialog">Карьера</button><button aria-haspopup="dialog">Действие</button></div></div>
 </nav>
-<footer class="promo">
+<footer class="promo"><div class="snow-mask flakes" aria-hidden="true"></div>
 <div data-tree><img src="../tree/assets/tree.png" alt=""></div>
 <div class="snow-mask"><img class="snowdrifts" src="../tree/assets/snow.png" alt=""></div>
 <div class="pitch">Открывайте все 6 сфер<br>в приложении каждый день</div>
@@ -60,3 +60,15 @@ const zoom=AstroCard(content);
 const toys=AstroTree.mount(content.querySelector('.home'),{desktop:!withFlight});
 if(!transition) toys.play();
 document.querySelector('.repeat')?.addEventListener('click',()=>{zoom.close();toys.play()});
+
+if(window.lottie){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const snowHost=content.querySelector('.flakes');
+ const snowfall=lottie.loadAnimation({container:snowHost,renderer:'svg',loop:true,autoplay:false,
+  path:'../snow/banner.json',rendererSettings:{preserveAspectRatio:'xMidYMid slice'}});
+ const sync=()=> reduced.matches||content.closest('[inert]')||document.hidden||content.classList.contains('open')?snowfall.pause():snowfall.play();
+ reduced.addEventListener('change',sync);
+ document.addEventListener('visibilitychange',sync);
+ new MutationObserver(sync).observe(content,{attributes:true,attributeFilter:['class','inert']});
+ snowfall.addEventListener('DOMLoaded',sync);
+}

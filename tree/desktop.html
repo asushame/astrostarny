@@ -16,7 +16,7 @@ button{position:absolute;top:63px;left:17px;border:none;border-radius:24px;width
 @media(max-width:440px){h1{right:110px;font-size:17px;line-height:19px}}
 </style>
 <main><section><div id="fir"><img src="assets/fir.png" width="143" alt=""></div><div class="terrain"><img class="hills" src="assets/winter.png" alt=""></div><div id="snow"></div><h1>Открывайте все 6 сфер в приложении каждый день</h1><button type="button" aria-disabled="true">Установить</button></section></main>
-<script src="../snow/snow.js?v=promo14"></script><script>
+<script src="../vendor/lottie_light.min.js"></script><script>
 const main=document.querySelector('main'),scene=document.querySelector('section');
 
 const sprites=[[62,76,16,'g5'],[72,55,14,'g2'],[44,83,19,'g3'],[76,67,19,'g1'],[49,62,16,'g4'],[50,56],[77,62],[62,70],[46,77],[71,87],[85,97],[83,81],[72,49],[61,93],[55,3,34,'star'],[49,59,11,'small'],[60,55,11,'small'],[79,52,11,'small']];
@@ -25,5 +25,5 @@ sprites.forEach(([x,y,w=15,name='bulb'],i)=>{
  document.querySelector('#fir').append(img);
  if(i>=5&&!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:name==='star'?.8:1},{opacity:.32}],{duration:960+i*137%670,delay:-i*353,direction:'alternate',easing:'ease-in-out',iterations:Infinity})
 });
-fetch('../snow/source.json').then(r=>r.json()).then(data=>AstroSnow(document.querySelector('#snow'),data,'banner'))
+const snowfall=lottie.loadAnimation({container:document.querySelector('#snow'),renderer:'svg',path:'../snow/banner.json',loop:true,autoplay:!matchMedia('(prefers-reduced-motion: reduce)').matches,rendererSettings:{preserveAspectRatio:'xMidYMid slice'}});
 </script></html>
